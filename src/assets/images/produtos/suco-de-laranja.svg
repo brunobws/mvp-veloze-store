@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="700" viewBox="0 0 900 700" role="img" aria-labelledby="title desc">
+  <title id="title">Suco de Laranja</title>
+  <desc id="desc">Ilustracao de copo de suco de laranja com fruta.</desc>
+  <rect width="900" height="700" rx="48" fill="#fff8e8"/>
+  <circle cx="246" cy="178" r="92" fill="#ffd27a"/>
+  <circle cx="697" cy="520" r="128" fill="#ffe4a8"/>
+  <path d="M299 169h266l-38 420c-5 49-46 86-95 86h-24c-49 0-90-37-95-86l-38-420h24Z" fill="#f7a929"/>
+  <path d="M314 316h236l-24 267c-4 47-44 83-92 83h-26c-48 0-88-36-92-83l-24-267h22Z" fill="#f49b22"/>
+  <path d="M286 168h292" stroke="#ffffff" stroke-width="26" stroke-linecap="round"/>
+  <path d="M367 95c67 35 108 87 121 156" stroke="#3d8b56" stroke-width="20" stroke-linecap="round" fill="none"/>
+  <path d="M492 94c-41 4-76 24-106 59 44 2 80-17 106-59Z" fill="#5cad70"/>
+  <circle cx="543" cy="487" r="83" fill="#ffcf6f" opacity=".45"/>
+</svg>

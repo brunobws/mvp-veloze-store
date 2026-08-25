@@ -1,0 +1,21 @@
+---
+import { siteConfig } from '@config/site';
+
+const keystaticUrl = '/keystatic';
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="refresh" content={`0; url=${keystaticUrl}`} />
+    <title>Admin | {siteConfig.companyName}</title>
+    <link rel="canonical" href={new URL('/admin', siteConfig.url)} />
+  </head>
+  <body>
+    <main>
+      <p>Redirecionando para <a href={keystaticUrl}>o painel administrativo</a>.</p>
+    </main>
+  </body>
+</html>
