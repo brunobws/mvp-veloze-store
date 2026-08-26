@@ -1,12 +1,12 @@
 import { defineConfig } from 'astro/config';
 import markdoc from '@astrojs/markdoc';
+import node from '@astrojs/node';
 import react from '@astrojs/react';
 import keystatic from '@keystatic/astro';
 
-const isBuild = process.argv.some((arg) => arg.includes('build'));
-
 export default defineConfig({
-  site: 'https://velozestore.com.br',
-  output: 'static',
-  integrations: [react(), markdoc(), ...(isBuild ? [] : [keystatic()])],
+  site: process.env.PUBLIC_SITE_URL || 'https://velozestore.com.br',
+  output: 'server',
+  adapter: node({ mode: 'standalone' }),
+  integrations: [react(), markdoc(), keystatic()],
 });

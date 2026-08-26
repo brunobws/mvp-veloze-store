@@ -2,6 +2,8 @@
 import { getCollection } from 'astro:content';
 import { siteConfig, themeConfig, buildWhatsAppLink } from '@config/site';
 
+export const prerender = true;
+
 const products = (await getCollection('produtos')).sort((a, b) => {
   if (a.data.destaque !== b.data.destaque) return a.data.destaque ? -1 : 1;
   return a.data.nome.localeCompare(b.data.nome, 'pt-BR');

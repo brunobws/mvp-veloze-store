@@ -1,9 +1,15 @@
 import { collection, config, fields } from '@keystatic/core';
 
+const useCloud = import.meta.env.PUBLIC_KEYSTATIC_STORAGE === 'cloud';
+const cloudProject = import.meta.env.PUBLIC_KEYSTATIC_CLOUD_PROJECT as `${string}/${string}` | undefined;
+
+if (useCloud && !cloudProject) {
+  throw new Error('PUBLIC_KEYSTATIC_CLOUD_PROJECT deve usar o formato equipe/projeto.');
+}
+
 export default config({
-  storage: {
-    kind: 'local',
-  },
+  storage: useCloud ? { kind: 'cloud' } : { kind: 'local' },
+  ...(useCloud && cloudProject ? { cloud: { project: cloudProject } } : {}),
   ui: {
     brand: {
       name: 'VelozeWeb Catalog Starter',

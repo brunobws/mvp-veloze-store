@@ -1,9 +1,6 @@
-name: Deploy Astro site to Hostinger
+name: Legacy FTP deploy (manual only)
 
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
 
 jobs:

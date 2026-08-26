@@ -1,10 +1,10 @@
 # VelozeWeb Catalog Starter
 
-MVP de catalogo editavel para validar sites Astro com Keystatic como CMS baseado em arquivos.
+MVP de catalogo editavel com Astro, Keystatic e publicacao como Web App Node.js.
 
 ## Arquitetura
 
-Cliente acessa `/admin`, edita produtos no Keystatic, os dados ficam em arquivos do projeto, o Git/GitHub versiona essas alteracoes, o Astro gera o site estatico e o deploy envia a pasta `dist` para a Hostinger.
+Cliente acessa `/admin`, edita produtos no Keystatic, os dados ficam versionados no GitHub e a Hostinger gera uma nova versao da Web App automaticamente.
 
 ## Desenvolvimento local
 
@@ -36,7 +36,7 @@ Tambem existe a rota:
 http://localhost:4321/admin
 ```
 
-Ela redireciona para o Keystatic no ambiente local. O build preparado para Hostinger e estatico, portanto publica o catalogo, mas nao executa o painel CMS no servidor.
+Ela redireciona para o Keystatic. Sem variaveis de ambiente, o desenvolvimento usa armazenamento local. Na Hostinger, configure o modo Cloud conforme `.env.example`.
 
 ## Produtos
 
@@ -76,33 +76,31 @@ git branch -M main
 git push -u origin main
 ```
 
-## Deploy na Hostinger
+## Deploy Node.js na Hostinger
 
-O workflow esta em:
-
-```text
-.github/workflows/deploy.yml
-```
-
-Ele faz checkout, instala Node, roda `npm ci`, executa `npm run build` e envia a pasta `dist` por FTP.
-
-Cadastre estes secrets no GitHub em `Settings > Secrets and variables > Actions`:
+O projeto usa o adaptador Node oficial do Astro. Configure uma Web App no plano Business com:
 
 ```text
-HOSTINGER_FTP_SERVER
-HOSTINGER_FTP_USERNAME
-HOSTINGER_FTP_PASSWORD
-HOSTINGER_FTP_PORT
-HOSTINGER_FTP_SERVER_DIR
+Node.js: 22
+Build: npm run build
+Start: npm run start
 ```
 
-Normalmente `HOSTINGER_FTP_PORT` pode ser `21` e `HOSTINGER_FTP_SERVER_DIR` pode ser `/public_html/`, mas confirme esses dados no painel da Hostinger.
+Conecte a Web App ao repositorio GitHub para obter deploy automatico a cada push.
+
+Cadastre estas variaveis de ambiente na Web App:
+
+```text
+PUBLIC_SITE_URL=https://endereco-da-web-app
+PUBLIC_KEYSTATIC_STORAGE=cloud
+PUBLIC_KEYSTATIC_CLOUD_PROJECT=equipe/projeto
+```
+
+O workflow `.github/workflows/deploy.yml` e legado e permanece disponivel apenas para acionamento manual. Nao use FTP para publicar o build Node.js.
 
 ## Fluxo completo
 
-Cliente altera produto no Keystatic local -> Keystatic salva conteudo nos arquivos -> alteracao vai para GitHub -> GitHub Actions executa o build -> Astro gera novo site estatico -> Hostinger recebe o novo build.
-
-Para ter o painel Keystatic rodando tambem em uma URL publica, sera preciso trocar para uma hospedagem com runtime Node/SSR ou configurar Keystatic com GitHub/Cloud em um ambiente compativel. A configuracao atual prioriza a opcao mais simples e barata para publicar o catalogo estatico na Hostinger.
+Cliente altera produto no Keystatic Cloud -> Keystatic salva no GitHub -> Hostinger detecta o commit -> Astro gera a nova versao -> Web App publica o catalogo atualizado.
 
 ## Comandos uteis
 
@@ -110,4 +108,5 @@ Para ter o painel Keystatic rodando tambem em uma URL publica, sera preciso troc
 npm run dev
 npm run build
 npm run preview
+npm start
 ```

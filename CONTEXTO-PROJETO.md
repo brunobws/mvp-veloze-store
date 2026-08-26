@@ -8,7 +8,8 @@ MVP de catalogo de produtos para a Veloze Store. O site publico mostra produtos 
 
 - GitHub: `https://github.com/brunobws/mvp-veloze-store`
 - Branch principal: `main`
-- Ultima publicacao configurada: GitHub Actions para Hostinger via FTP
+- Branch de migracao: `codex/online-admin`
+- Publicacao atual em `main`: GitHub Actions para Hostinger via FTP
 
 ## Como abrir em outro computador
 
@@ -28,13 +29,14 @@ O Keystatic local nao pede login e grava as alteracoes nos arquivos do projeto.
 
 ## Arquitetura atual
 
-- Framework: Astro 5
-- CMS: Keystatic, em modo `local`
+- Framework: Astro 7
+- CMS: Keystatic local em desenvolvimento e Cloud quando configurado por ambiente
 - Conteudo: `src/content/produtos/*.mdoc`
 - Imagens: `src/assets/images/produtos/`
 - Dados da empresa: `src/config/site.ts`
-- Deploy: `.github/workflows/deploy.yml`
-- Build publico: `npm run build`, gerando a pasta `dist/`
+- Runtime novo: Astro SSR com adaptador Node standalone
+- Build: `npm run build`
+- Start: `npm run start`
 
 ## Publicacao atual
 
@@ -42,38 +44,27 @@ O catalogo publico foi publicado com sucesso na Hostinger no endereco temporario
 
 `https://midnightblue-cat-180873.hostingersite.com`
 
-O GitHub Actions `Deploy Astro site to Hostinger` esta configurado para executar a cada push na branch `main`. Os segredos FTP foram cadastrados pelo proprietario diretamente no GitHub.
+O deploy FTP pertence a versao anterior em `main`. Na branch `codex/online-admin`, o workflow FTP foi alterado para execucao apenas manual.
 
 Nunca copie nem adicione ao repositorio senhas FTP, chaves, tokens ou os valores dos GitHub Secrets.
 
-## Limite conhecido
+## Migracao do admin online
 
-`/admin` e `/keystatic` nao funcionam na Hostinger atual. Ela recebe apenas o build estatico; o Keystatic publicado precisa de um servidor Node.js para as rotas de API.
+O codigo foi convertido para uma Web App Node.js. `/admin` redireciona no servidor para `/keystatic`, e o painel faz parte do build de producao.
 
-No momento, a edicao acontece localmente. Depois de editar produtos, publique assim:
+Sem variaveis, o ambiente local continua usando arquivos. Na Hostinger, devem ser configuradas:
 
-```bash
-git add .
-git commit -m "Atualiza produtos"
-git push
+```text
+PUBLIC_SITE_URL
+PUBLIC_KEYSTATIC_STORAGE=cloud
+PUBLIC_KEYSTATIC_CLOUD_PROJECT=equipe/projeto
 ```
 
-O GitHub Actions recompila e envia o catalogo para a Hostinger.
-
-## Proximo passo recomendado
-
-Para ter o painel `/admin` online, migrar o projeto para Vercel com:
-
-1. Astro em modo SSR com um adaptador Vercel.
-2. Keystatic em modo `github` apontando para `brunobws/mvp-veloze-store`.
-3. Variaveis de ambiente do Keystatic cadastradas na Vercel.
-4. Login GitHub para quem vai editar o catalogo.
-
-Essa migracao ainda NAO foi implementada. O projeto atual continua funcionando localmente e como catalogo estatico na Hostinger.
+As etapas externas estao resumidas em `PASSOS-PARA-CONCLUIR.md`.
 
 ## Validacoes realizadas
 
-- `npm run build` passou sem erros, avisos ou hints do Astro.
-- Painel Keystatic local testado com sucesso em `http://127.0.0.1:4321/keystatic`.
-- GitHub Actions de deploy para Hostinger executado com sucesso.
-
+- Build Node passou com zero erros de tipagem.
+- `/` respondeu `200`.
+- `/admin` respondeu `302` para `/keystatic`.
+- `/keystatic` respondeu `200` no servidor Node compilado.
